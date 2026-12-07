@@ -1,20 +1,21 @@
 import services from '../data/contact.json';
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+
+const GREETINGS = ['Hi', 'Hola', 'Aloha', "Let's Collaborate!", 'Bonjour', "What's Up", 'Hey', 'Buenos Días', 'Guten Tag', 'Schöner Code'];
 
 export default function Contact() {
 
+  // Pick the random greeting in the browser only, so server and client HTML match.
+  const [greeting, setGreeting] = useState('Hi');
+
   useEffect(() => {
     document.querySelector('video').playbackRate = 0.3;
+    setGreeting(GREETINGS[Math.floor(Math.random() * GREETINGS.length)]);
   }, [])
-
-  const greeting = () => {
-    const greetings = ['Hi', 'Hola', 'Aloha', "Let's Collaborate!", 'Bonjour', "What's Up", 'Hey', 'Buenos Días', 'Guten Tag', 'Schöner Code' ]
-    return greetings[Math.floor(Math.random() * greetings.length)];
-  }
 
   return (
     <>
-      <h2 className="lg:text-4xl mt-2 text-2xl font-extrabold text-ink">{`Say ${greeting()} 👋`}</h2>
+      <h2 className="lg:text-4xl mt-2 text-2xl font-extrabold text-ink">{`Say ${greeting} 👋`}</h2>
       <p className="my-2 tracking-normal leading-normal text-xl text-muted">
         No really. I <i>love</i> talking with anyone in the dev tools space. Feel free to reach me on the following:
       </p>
