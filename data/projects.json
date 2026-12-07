@@ -1,0 +1,171 @@
+{
+  "building": [
+    {
+      "slug": "zigzag",
+      "name": "ZigZag",
+      "tagline": "A free, open-source embroidery editor.",
+      "summary": "Import SVG artwork or draw from scratch, preview stitches live, and export files for embroidery machines. It started as a way to make patches for my hats and grew into a tool small embroidery shops use.",
+      "stack": [
+        "Rust",
+        "egui",
+        "OpenGL"
+      ],
+      "status": "Active",
+      "details": [
+        "Eleven stitch types, including fill, satin, run, contour, cross-stitch, and appliqué",
+        "Exports PES, DST, EXP, JEF, and VP3",
+        "Sends designs straight to a Brother Skitch over Bluetooth",
+        "Built-in AI assistant that can check a design or try a change",
+        "Mac, Windows, and Linux · Apache 2.0"
+      ],
+      "fullStack": [
+        "Rust",
+        "egui on OpenGL (glow)",
+        "usvg",
+        "i_overlay",
+        "btleplug"
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://zigzag.diy/assets/studio-dark.mp4",
+        "poster": "https://zigzag.diy/assets/zigzag-preview.jpg"
+      },
+      "links": [
+        {
+          "label": "zigzag.diy",
+          "url": "https://zigzag.diy"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/simpsoka/zigzag"
+        }
+      ]
+    },
+    {
+      "slug": "flipdisc",
+      "name": "Flipdisc",
+      "tagline": "A flip-dot wall display for my office.",
+      "summary": "An 84×42 wall of electromagnetic discs that flip between two colors. It runs interactive scenes like news, music, weather, and gesture-controlled visuals, and makes a soft sound like rain while it does.",
+      "stack": [
+        "Node.js",
+        "Three.js",
+        "MediaPipe",
+        "Expo"
+      ],
+      "status": "Running on my wall",
+      "details": [
+        "Nine Alfazeta panels in a 3×3 grid",
+        "A queue of scenes you can play, skip, and reorder",
+        "Gesture control through a camera and on-device ML",
+        "iOS app to manage the queue, watch live, and draw freehand"
+      ],
+      "fullStack": [
+        "Node.js driver + server",
+        "PIXI, Three.js, Matter.js, GSAP",
+        "MediaPipe over ZeroMQ",
+        "Expo (React Native)",
+        "Docker on an Nvidia Jetson Orin Nano"
+      ],
+      "media": {
+        "type": "youtube",
+        "src": "https://www.youtube.com/embed/_Kc9zDlKURs"
+      },
+      "links": [
+        {
+          "label": "flipdisc.io",
+          "url": "https://flipdisc.io"
+        },
+        {
+          "label": "Office code",
+          "url": "https://github.com/simpsoka/office-flipdisc"
+        },
+        {
+          "label": "iOS app",
+          "url": "https://apps.apple.com/app/flipdisc/id6504055618"
+        }
+      ]
+    },
+    {
+      "slug": "wiggle-forward",
+      "name": "Wiggle Forward",
+      "tagline": "A little action for safer San Francisco streets.",
+      "summary": "A civic site for following San Francisco's street-safety projects and telling your district supervisor what you think. Pick a project, choose your perspective, and send a verified message in a couple of minutes.",
+      "stack": [
+        "Next.js",
+        "Cloudflare",
+        "D1"
+      ],
+      "status": "Live",
+      "details": [
+        "23 SF street projects, checked against official SFMTA, Public Works, and Rec & Park sources",
+        "Search and filter by category and district",
+        "15 perspectives, each with its own message draft",
+        "Email-verified messages sent straight to your supervisor",
+        "Stores no raw emails or message text"
+      ],
+      "fullStack": [
+        "Next.js (Vinext)",
+        "Cloudflare Workers",
+        "D1 + Drizzle",
+        "Resend",
+        "Tailwind CSS"
+      ],
+      "media": {
+        "type": "video",
+        "src": "/videos/wiggle-forward-demo.mp4",
+        "poster": "/images/projects/wiggle-forward.jpg"
+      },
+      "links": [
+        {
+          "label": "wiggleforward.com",
+          "url": "https://wiggleforward.com"
+        }
+      ]
+    },
+    {
+      "slug": "flipdigits",
+      "name": "Flipdigits",
+      "tagline": "A wall of 4,704 mechanical seven-segment flaps.",
+      "summary": "The segment-based sibling of Flipdisc: 672 electromagnetic flip-digits that click between black and white. It ran as a Halloween installation in a front window, with a giant eyeball whose pupil followed people walking by.",
+      "stack": [
+        "Node.js",
+        "Python",
+        "OpenCV"
+      ],
+      "status": "Halloween installation",
+      "details": [
+        "24 AlfaZeta panels in a 4×6 grid: 672 digits, 4,704 segments",
+        "Runs at about 50–60 frames per second over RS-485",
+        "Draws lines, wireframes, text, and dithered images across digit boundaries",
+        "“Eyeball Tracker” scene: a webcam spots passersby and moves the pupil",
+        "Open-source flipdigit library on npm"
+      ],
+      "fullStack": [
+        "Node.js driver + flipdigit library",
+        "flipdisc-server",
+        "Three.js, PIXI, GSAP",
+        "OpenCV + YOLOv8n over ZeroMQ",
+        "80/20 aluminum + birch frame"
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://flipdisc.io/flipdigits/window.mp4",
+        "poster": "https://flipdisc.io/flipdigits/flipdigit-segments-closeup.jpg"
+      },
+      "links": [
+        {
+          "label": "Build guide",
+          "url": "https://flipdisc.io/flipdigits/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kelly/flipdigit"
+        },
+        {
+          "label": "npm",
+          "url": "https://www.npmjs.com/package/flipdigit"
+        }
+      ]
+    }
+  ]
+}

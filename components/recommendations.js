@@ -1,42 +1,63 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import recommendations from '../data/recommendations';
 
-export default function Recommendations() {
+function Avatar({ rec, size = 48 }) {
   return (
-    <div
-      id="recs"
-      className="pt-8 mt-8"
-    >
-      <div className="mx-auto leading-4 text-gray-800">
-        <h2 className="mb-2 text-2xl font-semibold leading-7 text-gray-900 dark:text-gray-200">
-          Recommendations
-        </h2>
-        <ul>
-          {recommendations.map((rec) => (
-            <li key={rec.full_name} className="flex my-16 mx-0">
-              <div className="flex mr-6 lg:h-20 lg:w-20 lg:min-h-[80px] lg:min-w-[80px] w-10 h-10 min-h-[40px] min-w-[40px] ">
-                <Image
-                  src={rec.avatar_url}
-                  alt={rec.full_name}
-                  height={80}
-                  width={80}
-                  className="rounded-full"
-                />
+    <Image
+      src={rec.avatar_url}
+      alt={rec.full_name}
+      height={size}
+      width={size}
+      className="rounded-full ring-2 ring-mint shrink-0"
+      style={{ width: size, height: size }}
+    />
+  );
+}
+
+// Homepage: three short pull quotes and a link to the full page.
+export default function KindWords() {
+  const featured = recommendations.filter((r) => r.pull_quote);
+  return (
+    <section id="recs" className="mt-20 scroll-mt-8">
+      <h2 className="section-title">Kind words</h2>
+      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        {featured.map((rec) => (
+          <li key={rec.full_name} className="flex flex-col rounded-2xl bg-mint p-5">
+            <span className="text-display text-4xl leading-none text-sun" aria-hidden="true">“</span>
+            <blockquote className="mt-1 text-lg leading-snug">{rec.pull_quote}</blockquote>
+            <div className="mt-auto pt-5 flex items-center gap-3">
+              <Avatar rec={rec} size={36} />
+              <div className="leading-tight">
+                <strong className="block text-display text-sm">{rec.full_name}</strong>
+                <span className="block text-sm text-muted">{rec.role}</span>
               </div>
-              <div>
-                <strong className="block mb-2 text-xl font-bold dark:text-gray-200">
-                  {rec.full_name}
-                </strong>
-                <span className="block mb-6  dark:text-gray-400">{rec.role}</span>
-                <p className="mb-6 leading-6 text-gray-700 dark:text-gray-400 dark:bg-gray-800 bg-white">{rec.body}</p>
-                <span className="text-md text-gray-500 dark:text-gray-700">
-                  {rec.published_date_text}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <Link href="/kind-words" className="link mt-5 inline-block text-lg">
+        Read all {recommendations.length} recommendations →
+      </Link>
+    </section>
+  );
+}
+
+// Full list, used on /kind-words.
+export function RecommendationList() {
+  return (
+    <ul>
+      {recommendations.map((rec) => (
+        <li key={rec.full_name} className="flex gap-5 py-8 border-b border-line last:border-0">
+          <Avatar rec={rec} size={56} />
+          <div>
+            <strong className="block text-xl text-display">{rec.full_name}</strong>
+            <span className="block text-muted">{rec.role}</span>
+            <p className="mt-3 text-lg leading-relaxed">{rec.body}</p>
+            <span className="mt-2 block text-sm text-muted">{rec.published_date_text}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }

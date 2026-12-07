@@ -12,4 +12,6 @@ module.exports = withMDX({
     defaultLocale: 'en-US',
   },
   pageExtensions: ['js', 'jsx', 'mdx'],
+  // Pin the project root so Next doesn't pick up a stray lockfile in the home folder.
+  turbopack: { root: __dirname },
 });

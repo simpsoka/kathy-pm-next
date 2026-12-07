@@ -1,5 +1,49 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- Palette ----------
+   Deep emerald + warm cream, with a Claude-orange "spark" for playful moments.
+   Every color is a CSS variable, so dark mode is just a variable swap. */
+:root {
+  --bg: #FAF8F3;          /* warm cream */
+  --card: #FFFFFF;
+  --ink: #12211B;         /* near-black with a green cast */
+  --muted: #5E6E66;
+  --line: #E4E1D8;
+  --brand: #0B5D41;       /* deep emerald */
+  --brand-strong: #063D2B;
+  --mint: #E2F0E7;        /* soft emerald tint */
+  --sun: #D97757;         /* Claude orange spark */
+  --disc-off: #0F6E4E;    /* "off" discs in the logo */
+}
+
+.dark {
+  --bg: #0B1612;
+  --card: #10201A;
+  --ink: #EEF3EF;
+  --muted: #9AAFA5;
+  --line: #1E3229;
+  --brand: #5BCB9C;
+  --brand-strong: #92E2C0;
+  --mint: #12281F;
+  --sun: #D97757;
+  --disc-off: #0F6E4E;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-mint: var(--mint);
+  --color-sun: var(--sun);
+}
+
+/* ---------- Type ---------- */
 @font-face {
   font-family: 'FreightTextProBook-Regular';
   src: local('Freight Text Pro'), url('/fonts/FreightTextProBook-Regular.woff2') format('woff2');
@@ -7,14 +51,6 @@
   font-weight: 400;
   font-display: swap;
 }
-
-/* @font-face {
-  font-family: 'FreightTextProMedium-Regular';
-  src: local('Freight Text Pro Medium'), url('/fonts/FreightTextProMedium-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-} */
 
 @font-face {
   font-family: 'JAF Bernino Sans';
@@ -32,157 +68,158 @@
   font-display: swap;
 }
 
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
 body {
   font-family: "FreightTextProBook-Regular", Georgia, serif;
 }
 
-h1, h2, h3, nav a, .text-display, nav {
-  font-family: 'JAF Bernino Sans'
+h1, h2, h3, nav, .text-display {
+  font-family: 'JAF Bernino Sans', system-ui, sans-serif;
 }
 
-h1, .text-display {
+h1, .text-display { font-weight: 700; }
+h2, h3, h4 { font-weight: 400; }
+
+/* Section label, e.g. "What I'm writing" */
+.section-title {
+  font-family: 'JAF Bernino Sans', system-ui, sans-serif;
   font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-title::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--sun);
 }
 
-h2, h3, h4 {
-  font-weight: 400;
+/* Inline links: emerald with an orange underline that thickens on hover */
+.link {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 150ms ease, color 150ms ease;
 }
-
-.fancy-background {
-  background: linear-gradient(270.97deg, #FFDF64 -21.36%, #FF5752 -2.45%, #EA3EA0 26.84%, #B58CFD 64.15%, #13F0E1 108.29%, #A3F4A8 159.03%);
+.link:hover {
+  color: var(--brand-strong);
+  text-decoration-thickness: 5px;
 }
 
 .header-bar {
+  position: absolute;
   top: 0;
   left: 0;
-  position: absolute;
-  height: 0.6rem;
+  height: 0.4rem;
   width: 100%;
+  background: var(--brand);
 }
 
-
-.logo:hover polygon {
-  fill: #000;
-  cursor: pointer;
+/* ---------- Orange hover accents ---------- */
+/* Nav links: an orange underline slides in */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--sun);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
 }
+.nav-link:hover::after { transform: scaleX(1); }
 
-.dark .logo:hover polygon {
-  fill: white;
-}
+/* Pill buttons fill with orange; text stays dark for contrast in both themes */
+.hover-sun { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+.hover-sun:hover { background: var(--sun); border-color: var(--sun); color: #12211B; }
 
-.dark .logo:hover path {
-  fill: black;
-}
+/* ---------- Logo (dot-matrix K, a nod to the flip-disc wall) ---------- */
+.logo .disc-on { fill: #FAF8F3; transition: fill 200ms ease; }
+.logo .disc-off { fill: var(--disc-off); transition: fill 200ms ease; }
+.logo .disc-spark { fill: var(--sun); }
+.logo:hover .disc-on { fill: var(--sun); }
 
-.dark .dark-toggle * {
-  stroke: white;
-}
-
-.dark .dark-toggle-button {
-  border-color: white;
-}
+/* ---------- Dark mode toggle ---------- */
 .dark-toggle-button {
-  border-color: black;
-  opacity: 0.2;
+  border-color: var(--ink);
+  opacity: 0.25;
   outline: none;
 }
-
-.dark-toggle-button:hover {
-  opacity: 0.5;
-}
-
+.dark-toggle-button:hover { opacity: 0.6; }
 .dark-toggle * {
   fill: transparent;
-  stroke: black;
+  stroke: var(--ink);
   stroke-width: 12;
   stroke-linecap: round;
   stroke-miterlimit: 10;
-  border: 2px solid #000;
 }
 
-.page-container {
-  background-image: url('/images/confetti-large-compressed.png');
-  background-repeat: repeat;
+/* ---------- Long-form pages (CV, philosophy) ---------- */
+.prose-site {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--brand);
+  --tw-prose-bullets: var(--brand);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--sun);
+}
+.prose-site h2 { font-family: 'JAF Bernino Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.prose-site h3 {
+  font-family: 'JAF Bernino Sans', system-ui, sans-serif;
+  font-weight: 700; font-size: 0.8em; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--brand); margin-top: 2.5em;
+}
+.prose-site h4 { font-family: 'JAF Bernino Sans', system-ui, sans-serif; font-weight: 700; margin-bottom: 0.1em; }
+/* the line right after a job title holds dates/location */
+.prose-site h4 + p { margin-top: 0; color: var(--muted); font-size: 0.85em; }
+
+/* ---------- Project lightbox ---------- */
+dialog.lightbox {
+  background: var(--card);
+  color: var(--ink);
+  border: 0;
+  border-radius: 1.25rem;
+  padding: 0;
+  margin: auto;
+  overflow-y: auto;
+  width: min(760px, calc(100vw - 2rem));
+  max-height: calc(100vh - 3rem);
+  box-shadow: 0 30px 80px -20px rgba(6, 61, 43, 0.45);
+}
+dialog.lightbox::backdrop {
+  background: rgba(6, 30, 22, 0.55);
+  backdrop-filter: blur(3px);
+}
+dialog.lightbox[open] { animation: pop 180ms ease-out; }
+@keyframes pop {
+  from { transform: translateY(8px) scale(0.98); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
+/* ---------- Wave on "Say hi" ---------- */
 @keyframes wave {
-  0% {
-    transform: rotate(-45deg);
-  } 50% {
-    transform: rotate(90deg);
-  } 100% {
-    transform: rotate(-45deg);
-  }
+  0% { transform: rotate(-20deg); }
+  50% { transform: rotate(25deg); }
+  100% { transform: rotate(-20deg); }
 }
+.say-hi:hover .hand-wave { animation: wave 700ms ease-in-out infinite; }
 
-@media (min-width:961px)  {
-  nav:hover .hand-wave {
-    transform: rotate(-45deg);
-    animation-iteration-count: infinite;
-  }
-
-  nav {
-    transition: transform 200ms ease-in-out;
-    will-change: transform;
-  }
-
-  nav:hover {
-    transform: scale(1.1);
-  }
-
-  .hand-wave {
-    will-change: transform;
-    transform: translate3d(0);
-    animation-name: wave;
-    animation-duration: 1000ms;
-    animation-iteration-count: 0;
-    animation-timing-function: ease-in-out;
-  }
-}
-
-/* Polyfill for broken Tailwind Dark Mode Utilities */
-
-/* Colors */
-.dark .dark\:text-gray-200 { color: #e5e7eb; }
-.dark .dark\:text-gray-400 { color: #9ca3af; }
-.dark .dark\:text-gray-600 { color: #4b5563; }
-.dark .dark\:text-gray-700 { color: #374151; }
-.dark .dark\:text-purple-400 { color: #c084fc; }
-
-/* Backgrounds */
-.dark .dark\:bg-gray-800 { background-color: #1f2937; }
-.dark .dark\:bg-purple-400 { background-color: #c084fc; }
-
-/* Borders */
-.dark .dark\:border-purple-400 { border-color: #c084fc; }
-
-/* Hover States */
-.dark .dark\:hover\:text-pink-400:hover { color: #f472b6; }
-.dark .dark\:hover\:text-gray-900:hover { color: #111827; }
-.dark .dark\:hover\:bg-purple-400:hover { background-color: #c084fc; }
-
-/* Typography (Prose) */
-/* Targeting .dark\:prose-dark used in pages/cv.js and pages/philosophy.js */
-.dark .dark\:prose-dark {
-  color: #9ca3af; /* gray-400 */
-}
-.dark .dark\:prose-dark h1,
-.dark .dark\:prose-dark h2,
-.dark .dark\:prose-dark h3,
-.dark .dark\:prose-dark h4,
-.dark .dark\:prose-dark strong {
-  color: #e5e7eb; /* gray-200 */
-}
-.dark .dark\:prose-dark p,
-.dark .dark\:prose-dark li {
-  color: #9ca3af; /* gray-400 */
-}
-.dark .dark\:prose-dark a {
-  color: #c084fc; /* purple-400 */
-}
-.dark .dark\:prose-dark a:hover {
-  color: #f472b6; /* pink-400 */
-}
-.dark .dark\:prose-dark ul > li::before {
-  background-color: #9ca3af; /* gray-400 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -14,8 +14,8 @@ export default function Contact() {
 
   return (
     <>
-      <h2 className="lg:text-4xl mt-2 text-2xl font-extrabold text-gray-900 dark:text-gray-200">{`Say ${greeting()} 👋`}</h2>
-      <p className="my-2 tracking-normal leading-normal text-xl dark:text-gray-400">
+      <h2 className="lg:text-4xl mt-2 text-2xl font-extrabold text-ink">{`Say ${greeting()} 👋`}</h2>
+      <p className="my-2 tracking-normal leading-normal text-xl text-muted">
         No really. I <i>love</i> talking with anyone in the dev tools space. Feel free to reach me on the following:
       </p>
       <div className="relative pb-20">
@@ -24,9 +24,9 @@ export default function Contact() {
         </video>
         <ul className="absolute lg:top-20 top-0 flex flex-row flex-wrap left-0 w-full" style={{marginTop: '50%'}}>
           {services.map((s, idx) => (
-            <li >
-              <a className="text-display p-5 m-2 lg:mix-blend-multiply lg:bg-gray-700 bg-gray-900 block hover:mix-blend-normal hover:bg-gray-900" href={s.url} target="_blank" rel="noopener">
-                <span className="text-s text-purple-400 block">{s.title}</span>
+            <li key={s.title}>
+              <a className="text-display p-5 m-2 block rounded-xl bg-brand-strong/90 hover:bg-brand-strong" href={s.url} target="_blank" rel="noopener">
+                <span className="text-sm text-sun block">{s.title}</span>
                 <strong className="text-2xl text-white block">{s.name}</strong>
               </a>
             </li>
